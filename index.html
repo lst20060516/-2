@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球美食_特色餐饮_美食培训_食材供应链 - 食味天下</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background-color: #fffbeb;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* 顶部栏 - 黄色主题 */
+        .top-bar {
+            background: linear-gradient(135deg, #854d0e 0%, #b45309 100%);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar-left span {
+            margin-right: 20px;
+        }
+        
+        .top-bar-right a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            transition: opacity 0.3s;
+        }
+        
+        .top-bar-right a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Banner区域 - 黄色主题 */
+        .hero-section {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>') repeat;
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 52px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 16px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #b45309;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #b45309;
+        }
+        
+        /* 特色标签区域 */
+        .features-bar {
+            background: white;
+            padding: 50px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: white;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(180, 83, 9, 0.15);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 32px;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #b45309;
+            margin-bottom: 10px;
+        }
+        
+        .feature-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 美食优势区域 - 黄色背景 */
+        .advantages-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%);
+            color: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 38px;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .advantage-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+        
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+        }
+        
+        .advantage-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.1);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+        
+        .advantage-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .advantage-desc {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+        }
+        
+        .advantage-list {
+            margin-top: 20px;
+            list-style: none;
+        }
+        
+        .advantage-list li {
+            padding: 8px 0;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .advantage-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        /* 美食推荐方法区域 - 白色背景 */
+        .methods-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .methods-section .section-title {
+            color: #b45309;
+        }
+        
+        .methods-section .section-subtitle {
+            color: #666;
+        }
+        
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        
+        .method-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(180, 83, 9, 0.1);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(180, 83, 9, 0.15);
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .method-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .method-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #b45309;
+        }
+        
+        .method-content {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .method-steps {
+            list-style: none;
+        }
+        
+        .method-steps li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #444;
+            position: relative;
+            padding-left: 30px;
+            font-size: 15px;
+        }
+        
+        .method-steps li:last-child {
+            border-bottom: none;
+        }
+        
+        .method-steps li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #b45309;
+            font-weight: bold;
+        }
+        
+        .method-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+        
+        /* 加盟流程区域 - 黄色背景 */
+        .process-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%);
+        }
+        
+        .process-section .section-title {
+            color: white;
+        }
+        
+        .process-section .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            z-index: 0;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #b45309;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border: 4px solid #fbbf24;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .step-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            padding: 0 10px;
+        }
+        
+        /* 底部区域 - 黄色深色调 */
+        .footer {
+            background: #78350f;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-brand p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #92400e;
+            padding-top: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        /* 悬浮咨询按钮 - 黄色 */
+        .float-consult {
+            position: fixed;
+            right: 30px;
+            bottom: 100px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(180, 83, 9, 0.4);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(245, 158, 11, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+        
+        .float-consult:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 968px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .advantages-grid,
+            .methods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .top-bar-left {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .top-bar-left span {
+                margin-right: 0;
+            }
+            
+            .top-bar-right {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .top-bar-right a {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部栏 -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <span>📞 合作热线：400-888-7777</span>
+                    <span>📧 邮箱：food@shiwei.com</span>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#about">关于我们</a>
+                    <a href="#schools">美食系列</a>
+                    <a href="#cases">成功案例</a>
+                    <a href="#contact">在线咨询</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner区域 -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">舌尖美味 · 食遍天下</h1>
+                <p class="hero-subtitle">全球特色美食 | 专业餐饮培训 | 一站式食材供应</p>
+                <div class="hero-buttons">
+                    <a href="#consult" class="btn btn-primary">免费获取美食方案</a>
+                    <a href="#schools" class="btn btn-secondary">查看特色美食系列</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色标签 -->
+    <section class="features-bar">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🍳</div>
+                    <div class="feature-title">名师教学</div>
+                    <div class="feature-desc">星级厨师手把手教学，零基础也能学会</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌶️</div>
+                    <div class="feature-title">食材正宗</div>
+                    <div class="feature-desc">原产地直供食材，保证口味正宗地道</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🍽️</div>
+                    <div class="feature-title">品类齐全</div>
+                    <div class="feature-desc">中餐、西餐、烘焙、小吃全覆盖</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">创业扶持</div>
+                    <div class="feature-desc">全程开店指导，轻松实现创业梦想</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美食优势 -->
+    <section class="advantages-section" id="advantages">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">为什么选择我们？</h2>
+                <p class="section-subtitle">六大核心优势，让美食创业更简单</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-number">01</div>
+                    <div class="advantage-icon">👨🍳</div>
+                    <h3 class="advantage-title">专业师资团队</h3>
+                    <p class="advantage-desc">拥有10年以上餐饮经验的星级厨师团队，掌握核心配方与烹饪技巧。</p>
+                    <ul class="advantage-list">
+                        <li>星级酒店主厨亲自授课</li>
+                        <li>餐饮行业实战经验丰富</li>
+                        <li>定期更新菜品与技术</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">02</div>
+                    <div class="advantage-icon">📜</div>
+                    <h3 class="advantage-title">配方正宗独特</h3>
+                    <p class="advantage-desc">传承经典美食配方，结合现代口味创新，打造独一无二的美食体验。</p>
+                    <ul class="advantage-list">
+                        <li>传统工艺与现代技术结合</li>
+                        <li>秘制酱料独家配方</li>
+                        <li>标准化操作流程</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">03</div>
+                    <div class="advantage-icon">🛒</div>
+                    <h3 class="advantage-title">食材供应链</h3>
+                    <p class="advantage-desc">全国一站式食材供应体系，源头直采，降低成本，保证品质稳定。</p>
+                    <ul class="advantage-list">
+                        <li>原产地直供新鲜食材</li>
+                        <li>冷链物流全程保鲜</li>
+                        <li>批量采购价格优惠</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">04</div>
+                    <div class="advantage-icon">🎯</div>
+                    <h3 class="advantage-title">实战教学模式</h3>
+                    <p class="advantage-desc">全程实操教学，一对一指导，保证每位学员都能独立操作出品。</p>
+                    <ul class="advantage-list">
+                        <li>90%实操+10%理论</li>
+                        <li>包教包会，学会为止</li>
+                        <li>开店全流程模拟实训</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">05</div>
+                    <div class="advantage-icon">🤝</div>
+                    <h3 class="advantage-title">创业全程扶持</h3>
+                    <p class="advantage-desc">从选址装修到运营推广，提供一站式创业扶持服务，助力成功开店。</p>
+                    <ul class="advantage-list">
+                        <li>免费店面选址评估</li>
+                        <li>标准化装修设计方案</li>
+                        <li>开业营销活动策划</li>
+                    </ul>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">06</div>
+                    <div class="advantage-icon">📈</div>
+                    <h3 class="advantage-title">市场前景广阔</h3>
+                    <p class="advantage-desc">餐饮行业持续增长，特色美食需求旺盛，投资小、回报快、风险低。</p>
+                    <ul class="advantage-list">
+                        <li>全民刚需，市场稳定</li>
+                        <li>线上线下双重营收</li>
+                        <li>复购率高，现金流好</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美食选择方法 -->
+    <section class="methods-section" id="methods">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">如何选择适合的美食项目？</h2>
+                <p class="section-subtitle">四大维度科学评估，精准匹配创业项目</p>
+            </div>
+            
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-number">1</div>
+                        <h3 class="method-title">市场需求评估法</h3>
+                    </div>
+                    <p class="method-content">选择美食项目首先要考察当地市场需求、消费习惯、竞争情况，选择受欢迎、复购率高的品类。</p>
+                    <ul class="method-steps">
+                        <li>分析当地饮食习惯与口味偏好</li>
+                        <li>考察目标区域竞争品牌情况</li>
+                        <li>了解目标客户群体消费能力</li>
+                        <li>评估项目市场饱和度与发展空间</li>
+                    </ul>
+                    <span class="method-tag">适合初次创业的投资者</span>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-number">2</div>
+                        <h3 class="method-title">投资预算匹配法</h3>
+                    </div>
+                    <p class="method-content">根据自身资金实力选择合适项目，小成本可选小吃类，中大型投资可选正餐、连锁品牌。</p>
+                    <ul class="method-steps">
+                        <li>小成本创业（1-5万）：特色小吃、早餐</li>
+                        <li>中等投资（5-20万）：快餐、简餐、饮品</li>
+                        <li>大型投资（20万以上）：正餐、主题餐厅</li>
+                        <li>预留流动资金，避免资金断裂</li>
+                    </ul>
+                    <span class="method-tag">适合按预算选择项目的投资者</span>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-number">3</div>
+                        <h3 class="method-title">技术难度评估法</h3>
+                    </div>
+                    <p class="method-content">根据自身基础选择技术难度合适的项目，零基础可选标准化操作项目，有基础可选择特色技术项目。</p>
+                    <ul class="method-steps">
+                        <li>零基础：标准化流程、简单易操作</li>
+                        <li>有基础：特色菜系、创意料理</li>
+                        <li>评估学习周期与上手难度</li>
+                        <li>考虑是否需要专业厨师团队</li>
+                    </ul>
+                    <span class="method-tag">适合零基础创业人群</span>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-number">4</div>
+                        <h3 class="method-title">运营模式选择法</h3>
+                    </div>
+                    <p class="method-content">根据经营场景选择合适模式，档口店、外卖店、堂食店、连锁店运营方式各不相同。</p>
+                    <ul class="method-steps">
+                        <li>商场档口：高客流、高租金、快周转</li>
+                        <li>社区店铺：稳定客源、复购率高</li>
+                        <li>外卖为主：低租金、高效率、覆盖面广</li>
+                        <li>堂食为主：体验好、客单价高</li>
+                    </ul>
+                    <span class="method-tag">适合根据经营场景选择</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加盟流程 -->
+    <section class="process-section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">美食创业流程</h2>
+                <p class="section-subtitle">五步轻松开启美食创业之路</p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">咨询评估</div>
+                    <div class="step-desc">专业顾问一对一分析，定制创业方案</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">技术学习</div>
+                    <div class="step-desc">实操培训，核心技术配方全部传授</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">选址装修</div>
+                    <div class="step-desc">店铺选址评估，标准化装修设计</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">筹备开业</div>
+                    <div class="step-desc">食材采购，人员培训，营销策划</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">运营扶持</div>
+                    <div class="step-desc">全程运营指导，持续技术更新</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>食味天下</h3>
+                    <p>专注美食创业一站式服务，让天下没有难做的美食生意</p>
+                    <p>📍 总部：上海市浦东新区张江路188号美食创意园A座1008</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">美食系列</h4>
+                    <ul class="footer-links">
+                        <li><a href="#advantages">中餐系列</a></li>
+                        <li><a href="#methods">西餐烘焙</a></li>
+                        <li><a href="#methods">特色小吃</a></li>
+                        <li><a href="#process">饮品甜品</a></li>
+                        <li><a href="#process">地方美食</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">创业服务</h4>
+                    <ul class="footer-links">
+                        <li><a href="#consult">技术培训</a></li>
+                        <li><a href="#consult">加盟合作</a></li>
+                        <li><a href="#consult">开店指导</a></li>
+                        <li><a href="#process">食材供应</a></li>
+                        <li><a href="#contact">运营管理</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:4008887777">电话：400-888-7777</a></li>
+                        <li><a href="weixin://dl/chat?food-ship">微信：food-ship</a></li>
+                        <li><a href="#consult">在线咨询</a></li>
+                        <li><a href="#contact">实地考察</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 食味天下 版权所有 | 沪公网安备 31011502030519号 | 沪ICP备15004567号-1</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 悬浮咨询按钮 -->
+    <div class="float-consult" title="在线咨询" onclick="window.location.href='#contact'">
+        💬
+    </div>
+</body>
+</html>
